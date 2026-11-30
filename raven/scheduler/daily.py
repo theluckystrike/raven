@@ -16,6 +16,13 @@ def sync_invalid_tokens():
 
 	raven_settings = frappe.get_single("Raven Settings")
 
+	if (
+		not raven_settings.push_notification_server_url
+		or not raven_settings.push_notification_api_key
+		or not raven_settings.get_password("push_notification_api_secret", raise_exception=False)
+	):
+		return
+
 	url = f"{raven_settings.push_notification_server_url}/api/method/raven_cloud.api.notification.sync_invalid_tokens"
 
 	batch_size = 100
